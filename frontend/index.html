@@ -31,6 +31,7 @@
           <div class="nav-links">
             <a href="#how-it-works" data-i18n="nav_how">How it works</a>
             <a href="#features" data-i18n="nav_features">Features</a>
+            <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
 
             <!-- Language selector -->
             <select
@@ -356,84 +357,80 @@
         </div>
       </section>
 
-      <!-- Request Access Form -->
-      <section id="access" class="section-pad">
-        <div class="container form-container">
-          <div class="form-wrapper">
-            <h3>Request Early Access</h3>
-            <p>
-              Join the waitlist to get a specialized onboarding for your
-              business.
-            </p>
 
-            <form id="access-form">
-              <div class="input-group">
-                <label for="name">Full Name</label>
-                <input type="text" id="name" placeholder="Jane Doe" required />
-              </div>
-              <div class="input-group">
-                <label for="business">Business Name</label>
-                <input
-                  type="text"
-                  id="business"
-                  placeholder="Uptown Café"
-                  required
-                />
-              </div>
-              <div class="input-group">
-                <label for="email">Work Email</label>
-                <input
-                  type="email"
-                  id="email"
-                  placeholder="jane@uptowncafe.com"
-                  required
-                />
-              </div>
-              <button type="submit" class="btn btn-primary btn-block">
-                Join Waitlist
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  style="
-                    margin-left: 6px;
-                    display: inline-block;
-                    vertical-align: middle;
-                  "
-                >
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </button>
-            </form>
+
+      <!-- Pricing Section -->
+      <section id="pricing" class="section-pad border-t">
+        <div class="container">
+          <div class="section-header">
+            <h2 data-i18n="pricing_title">Fair pricing for small teams.</h2>
+            <p data-i18n="pricing_subtitle">Start small, upgrade when you grow. Cancel anytime.</p>
           </div>
+
+          <div class="billing-toggle" role="tablist" aria-label="Billing period">
+            <button class="billing-btn is-active" data-billing="monthly" type="button">Monthly</button>
+            <button class="billing-btn" data-billing="yearly" type="button">Yearly <span class="save-pill">Save 2 months</span></button>
+            <button class="billing-btn" data-billing="contract" type="button">Contract</button>
+          </div>
+
+          <div class="pricing-grid">
+            <div class="pricing-card">
+              <div class="pricing-top">
+                <h3>Starter</h3>
+                <p class="pricing-desc">For a single location getting started.</p>
+              </div>
+              <div class="pricing-price" data-price-monthly="$29" data-price-yearly="$290" data-price-contract="—">
+                <span class="price-amount">$29</span>
+                <span class="price-period">/mo</span>
+              </div>
+              <ul class="pricing-list">
+                <li>1 active queue</li>
+                <li>QR join + live status</li>
+                <li>Basic staff dashboard</li>
+                <li>Email support</li>
+              </ul>
+              <a href="#access" class="btn btn-primary btn-block">Get Starter</a>
+            </div>
+
+            <div class="pricing-card featured">
+              <div class="pricing-top">
+                <div class="popular">Most popular</div>
+                <h3>Pro</h3>
+                <p class="pricing-desc">For busy venues that want smoother flow.</p>
+              </div>
+              <div class="pricing-price" data-price-monthly="$59" data-price-yearly="$590" data-price-contract="—">
+                <span class="price-amount">$59</span>
+                <span class="price-period">/mo</span>
+              </div>
+              <ul class="pricing-list">
+                <li>Up to 3 queues</li>
+                <li>Wait time estimates</li>
+                <li>No-show & notes</li>
+                <li>Priority support</li>
+              </ul>
+              <a href="#access" class="btn btn-primary btn-block">Get Pro</a>
+            </div>
+
+            <div class="pricing-card">
+              <div class="pricing-top">
+                <h3>Enterprise</h3>
+                <p class="pricing-desc">For multi-location teams and custom needs.</p>
+              </div>
+              <div class="pricing-price" data-price-monthly="Custom" data-price-yearly="Custom" data-price-contract="Custom">
+                <span class="price-amount">Custom</span>
+                <span class="price-period">contract</span>
+              </div>
+              <ul class="pricing-list">
+                <li>Multi-location rollout</li>
+                <li>Admin roles & reporting</li>
+                <li>Custom SLA + onboarding</li>
+                <li>Invoice & contract billing</li>
+              </ul>
+              <a href="#access" class="btn btn-secondary btn-block">Talk to us</a>
+            </div>
+          </div>
+
+          <p class="pricing-footnote">All plans include unlimited guests. Yearly pricing is billed annually. Contract plans are billed per agreement.</p>
         </div>
       </section>
-    </main>
 
-    <footer>
-      <div class="container footer-content">
-        <div class="footer-left">
-          <div class="footer-brand">QueueLeaf</div>
-          <p class="footer-tagline">
-            Organizing the world, one line at a time.
-          </p>
-        </div>
-        <div class="footer-links">
-          <a href="#">Legal</a>
-          <a href="#">Privacy</a>
-          <a href="#">Twitter</a>
-        </div>
-      </div>
-    </footer>
-
-    <script src="js/i18n.js"></script>
-    <script src="js/theme.js"></script>
-    <script src="script.js"></script>
-  </body>
-</html>

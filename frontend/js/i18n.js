@@ -5,12 +5,17 @@
       // NAV
       nav_how: 'How it works',
       nav_features: 'Features',
+      nav_pricing: 'Pricing',
       nav_access: 'Early Access',
       nav_dashboard: 'Dashboard',
       nav_manage: 'Manage Queue',
       nav_analytics: 'Analytics',
       nav_logout: 'Logout',
       nav_back: '← Back',
+
+      // PRICING
+      pricing_title: 'Fair pricing for small teams.',
+      pricing_subtitle: 'Start small, upgrade when you grow. Cancel anytime.',
 
       // LOGIN
       login_title: 'Staff Login',
@@ -169,12 +174,17 @@
       // NAV
       nav_how: 'Qanday ishlaydi',
       nav_features: 'Imkoniyatlar',
+      nav_pricing: 'Narxlar',
       nav_access: 'Erta kirish',
       nav_dashboard: 'Panel',
       nav_manage: 'Navbatni boshqarish',
       nav_analytics: 'Analitika',
       nav_logout: 'Chiqish',
       nav_back: '← Orqaga',
+
+      // PRICING
+      pricing_title: 'Kichik jamoalar uchun qulay narx.',
+      pricing_subtitle: 'Kichikdan boshlang, biznes o‘sishi bilan yangilang. Istalgan payt bekor qilishingiz mumkin.',
 
       // LOGIN
       login_title: 'Xodimlar kirishi',
@@ -332,12 +342,17 @@
       // NAV
       nav_how: 'Как это работает',
       nav_features: 'Функции',
+      nav_pricing: 'Цены',
       nav_access: 'Ранний доступ',
       nav_dashboard: 'Панель',
       nav_manage: 'Управление очередью',
       nav_analytics: 'Аналитика',
       nav_logout: 'Выйти',
       nav_back: '← Назад',
+
+      // PRICING
+      pricing_title: 'Честные цены для небольших команд.',
+      pricing_subtitle: 'Начните с малого, обновляйтесь по мере роста. Можно отменить в любой момент.',
 
       // LOGIN
       login_title: 'Вход для сотрудников',
