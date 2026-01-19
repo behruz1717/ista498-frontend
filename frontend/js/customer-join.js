@@ -4,6 +4,34 @@ import { api } from "./api.js";
 const urlParams = new URLSearchParams(window.location.search);
 const queueIdFromUrl = urlParams.get("queueId");
 
+// Backend may return isOpen in different formats (boolean, 0/1, "true"/"false").
+function normalizeIsOpen(val) {
+  if (val === true) return true;
+  if (val === false) return false;
+  if (val === 1 || val === "1") return true;
+  if (val === 0 || val === "0") return false;
+  if (typeof val === "string") {
+    const v = val.trim().toLowerCase();
+    if (v === "true") return true;
+    if (v === "false") return false;
+  }
+  // Unknown -> treat as open (server should be source of truth)
+  return true;
+}
+
+function getActiveQueueId() {
+  // NEVER silently default to queueId=1. If queueId is missing,
+  // users can accidentally join the wrong queue (and it looks like
+  // "Close queue" doesn't work).
+  const fromUrl = Number(queueIdFromUrl);
+  if (Number.isFinite(fromUrl) && fromUrl > 0) return fromUrl;
+
+  const fromStorage = Number(localStorage.getItem("queueId"));
+  if (Number.isFinite(fromStorage) && fromStorage > 0) return fromStorage;
+
+  return null;
+}
+
 const form = document.querySelector("#join-form");
 if (form) {
   form.addEventListener("submit", async (e) => {
@@ -22,10 +50,25 @@ if (form) {
 
     // Check queue open state before attempting to join
     try {
-      const queueId = Number(queueIdFromUrl) || 1;
+      const queueId = getActiveQueueId();
+      if (!queueId) {
+        const msg = window.QueueLeafI18n && window.QueueLeafI18n.t
+          ? window.QueueLeafI18n.t('missing_queue_id')
+          : 'Missing queue ID. Please scan the correct QR code again.';
+        alert(msg);
+        return;
+      }
       const queues = await api('/queues');
       const q = Array.isArray(queues) ? queues.find(x => x.id === Number(queueId)) : null;
-      if (q && q.isOpen === false) {
+      if (!q) {
+        const msg = window.QueueLeafI18n && window.QueueLeafI18n.t
+          ? window.QueueLeafI18n.t('queue_not_found')
+          : 'Queue not found. Please scan the correct QR code again.';
+        alert(msg);
+        return;
+      }
+
+      if (normalizeIsOpen(q.isOpen) === false) {
         const msg = window.QueueLeafI18n && window.QueueLeafI18n.t ? window.QueueLeafI18n.t('queue_closed_join') : 'This queue is currently closed. You cannot join.';
         alert(msg);
         return;
@@ -41,7 +84,7 @@ if (form) {
       const data = await api("/tickets", {
         method: "POST",
         body: JSON.stringify({
-          queueId: Number(queueIdFromUrl) || 1,
+          queueId: getActiveQueueId(),
           name,
           partySize,
           contactType: contact ? "sms" : null,
@@ -51,7 +94,9 @@ if (form) {
 
       // Save IDs so status.html can access them later
       localStorage.setItem("ticketId", data.ticket.id);
-      localStorage.setItem("queueId", queueIdFromUrl || 1);
+      // persist last known queue id
+      const activeQueueId = getActiveQueueId();
+      if (activeQueueId) localStorage.setItem("queueId", String(activeQueueId));
 
       // Redirect to status page
       window.location.href = "status.html";
@@ -79,11 +124,37 @@ if (privacyModal) {
 // On load: check whether the queue is open and disable join if closed
 (async function checkQueueOpen() {
   try {
-    if (!queueIdFromUrl) return;
+    const activeQueueId = getActiveQueueId();
+    if (!activeQueueId) {
+      // disable join and show a helpful message
+      const joinBtn = document.querySelector('#join-btn');
+      if (joinBtn) joinBtn.disabled = true;
+      const msg = window.QueueLeafI18n && window.QueueLeafI18n.t
+        ? window.QueueLeafI18n.t('missing_queue_id')
+        : 'Missing queue ID. Please scan the correct QR code again.';
+      const warn = document.createElement('div');
+      warn.className = 'text-sm text-red-500 mt-3';
+      warn.textContent = msg;
+      joinForm?.parentNode?.insertBefore(warn, joinForm.nextSibling);
+      return;
+    }
     const queues = await api('/queues');
-    const qId = Number(queueIdFromUrl) || 1;
-    const q = Array.isArray(queues) ? queues.find(x => x.id === qId) : null;
-    if (q && q.isOpen === false) {
+    const q = Array.isArray(queues) ? queues.find(x => x.id === activeQueueId) : null;
+
+    if (!q) {
+      const joinBtn = document.querySelector('#join-btn');
+      if (joinBtn) joinBtn.disabled = true;
+      const msg = window.QueueLeafI18n && window.QueueLeafI18n.t
+        ? window.QueueLeafI18n.t('queue_not_found')
+        : 'Queue not found. Please scan the correct QR code again.';
+      const warn = document.createElement('div');
+      warn.className = 'text-sm text-red-500 mt-3';
+      warn.textContent = msg;
+      joinForm?.parentNode?.insertBefore(warn, joinForm.nextSibling);
+      return;
+    }
+
+    if (normalizeIsOpen(q.isOpen) === false) {
       const joinBtn = document.querySelector('#join-btn');
       if (joinBtn) joinBtn.disabled = true;
       const msg = window.QueueLeafI18n && window.QueueLeafI18n.t ? window.QueueLeafI18n.t('queue_closed_join') : 'This queue is currently closed. You cannot join.';
